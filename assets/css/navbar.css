@@ -1,0 +1,357 @@
+
+/* ==============================
+   MAIN NAVBAR
+============================== */
+
+.main-navbar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 1050;
+    width: 100%;
+    min-height: 78px;
+    background: rgba(13, 17, 23, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: 'Inter', sans-serif;
+}
+
+.navbar-container {
+    width: 100%;
+    max-width: 1500px;
+    min-height: 78px;
+    margin: 0 auto;
+    padding: 0 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ==============================
+   BRAND
+============================== */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+
+    color: #fff;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    transition: 0.3s;
+}
+
+.brand:hover {
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+
+    background: linear-gradient(135deg, #16a34a, #059669);
+    color: white;
+    font-size: 23px;
+
+    box-shadow: 0 5px 20px rgba(16, 185, 129, 0.25);
+}
+
+.brand-highlight {
+    color: #34d399;
+}
+
+/* ==============================
+   NAVBAR COLLAPSE
+============================== */
+
+/* Bootstrap felülírása desktop nézetben */
+.main-navbar .navbar-collapse {
+    display: flex !important;
+    flex-basis: auto;
+    flex-grow: 1;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+}
+
+/* ==============================
+   NAV LINKS
+============================== */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 11px 16px;
+    border-radius: 11px;
+
+    color: #a1a1aa;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    transition: all 0.25s ease;
+}
+
+.nav-item i {
+    font-size: 17px;
+}
+
+.nav-item:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.07);
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   RIGHT SIDE
+============================== */
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-shrink: 0;
+}
+
+/* ==============================
+   USER INFO
+============================== */
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 7px 13px 7px 7px;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 14px;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 11px;
+    background: linear-gradient(135deg, #059669, #34d399);
+
+    color: #fff;
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.user-name {
+    color: #f4f4f5;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.user-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #a1a1aa;
+    font-size: 11px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+}
+
+/* ==============================
+   LOGOUT
+============================== */
+
+.logout-button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 11px 17px;
+
+    border: 1px solid rgba(248, 113, 113, 0.2);
+    border-radius: 11px;
+
+    color: #fca5a5;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+
+    white-space: nowrap;
+    transition: 0.25s;
+}
+
+.logout-button:hover {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(248, 113, 113, 0.5);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   LOGIN
+============================== */
+
+.login-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 21px;
+
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: white;
+
+    border-radius: 11px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+
+    white-space: nowrap;
+    transition: 0.25s;
+
+    box-shadow: 0 5px 18px rgba(16, 185, 129, 0.18);
+}
+
+.login-button:hover {
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+}
+
+/* ==============================
+   MOBILE BUTTON
+============================== */
+
+.mobile-toggle {
+    display: none;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+
+    color: white;
+    font-size: 26px;
+
+    border-radius: 10px;
+    padding: 5px 12px;
+}
+
+/* ==============================
+   TABLET / MOBILE
+============================== */
+
+@media (max-width: 991.98px) {
+
+    .navbar-container {
+        flex-wrap: wrap;
+        padding: 15px 20px;
+    }
+
+    .mobile-toggle {
+        display: block;
+    }
+
+    .main-navbar .navbar-collapse {
+        display: none !important;
+        flex-basis: 100%;
+        width: 100%;
+        padding-top: 20px;
+    }
+
+    .main-navbar .navbar-collapse.show {
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        margin: 0;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-item {
+        width: 100%;
+        padding: 13px;
+    }
+
+    .navbar-right {
+        width: 100%;
+        margin-top: 18px;
+        padding-top: 18px;
+
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+}
+
+/* ==============================
+   SMALL MOBILE
+============================== */
+
+@media (max-width: 450px) {
+
+    .navbar-container {
+        padding: 12px 15px;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .user-info {
+        flex: 1;
+    }
+
+    .logout-button {
+        padding: 11px;
+    }
+}

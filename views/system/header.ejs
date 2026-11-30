@@ -8,11 +8,13 @@
     <!--style -->
     <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="../../assets/css/taskmanager.css">
+    <link rel="stylesheet" href="/assets/css/navbar.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <script src="../../assets/js/bootstrap.min.js"></script>
 </head>
 <body>
     <header>
-        <h1><%= settings.appName %></h1>
+        <h1><%= session.settings.appName %></h1>
     </header>
     <%- include('navbar') %>
         <main>

@@ -1,11 +1,16 @@
 p{
     text-align: justify;
+    color: white;
+}
+h1, h2, h3, h4, h5, h6{
+    color: white;
 }
 header{
     text-align: center;
     padding: 20px;
     background-color: var(--bs-secondary-bg);
     border-bottom: 1px solid silver;
+    background: rgba(13, 17, 23, 0.92);
 }
 footer{
     border-top: 1px solid silver;
@@ -14,7 +19,10 @@ footer{
     letter-spacing: 3px;
     padding: 10px;
     background-color: var(--bs-light);
+    color: white;
+    background: rgba(13, 17, 23, 0.92);
 }
 main{
     padding: 30px 0;
+    background: rgba(13, 17, 23, 0.92);
 }

@@ -5,7 +5,8 @@ const settings = require("../config/settings");
 
 
 router.get("/", (req, res) => {
-    ejs.renderFile('./views/system/index.ejs', {settings}, (err, html)=>{
+    req.session.settings = settings;
+    ejs.renderFile('./views/system/index.ejs', { session: req.session}, (err, html)=>{
         if (err){
             return console.log(err.message);
         }

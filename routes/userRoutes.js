@@ -1,15 +1,15 @@
 const express = require("express");
 const router = express.Router();
 const ejs = require("ejs");
-const settings = require("../config/settings");
 const passwdRegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/;
 const db = require("../config/db");
  
 
 router.get("/login", (req, res) => {
-    ejs.renderFile('./views/users/login.ejs', {settings, msg: req.session.msg}, (err, html)=>{
+    ejs.renderFile('./views/users/login.ejs', {session: req.session}, (err, html)=>{
         if (err){
-            return console.log(err.message);
+            console.log(err.message);
+            return res.status(500).send("Betöltéskor fellépő hiba");
         }
         res.send(html);
     })
@@ -17,10 +17,10 @@ router.get("/login", (req, res) => {
 })
 //render the registration form
 router.get("/registration", (req, res) => {
-    ejs.renderFile('./views/users/registration.ejs', {settings, msg: req.session.msg}, (err, html)=>{
+    ejs.renderFile('./views/users/registration.ejs', { session: req.session }, (err, html)=>{
         if (err){
-            return console.log(err.message);
-            
+            console.log(err.message);
+            return res.status(500).send("Betöltéskor fellépő hiba");
         }
         req.session.msg = null;
             res.send(html);
@@ -30,19 +30,25 @@ router.get("/registration", (req, res) => {
 })
 
 router.get("/profile", (req, res) => {
-    ejs.renderFile('./views/users/profile.ejs', {settings, msg: req.session.msg}, (err, html)=>{
+    ejs.renderFile('./views/users/profile.ejs', { session: req.session}, (err, html)=>{
         if (err){
-            return console.log(err.message);
+            console.log(err.message);
+            return res.status(500).send("Betöltéskor fellépő hiba");
         }
         res.send(html);
     })
 })
 
 router.get("/logout", (req, res) => {
-    //kileptetjuk --> at a homera vagy a loginra
-    return res.redirect('/users/home');
+    req.session.destroy((err) => {
+        if (err) {
+            return res.status(500).send("Logout error");
+        }
 
-})
+        res.redirect("/");
+    });
+});
+
 //registering the user
 router.post('/registration', (req, res) => {
     let {username,email,password,confirm} = req.body;
@@ -141,12 +147,12 @@ router.post('/login', (req, res) => {
  
         req.session.user = {
             ID: results[0].ID,
-            name: results[0].name,
+            username: results[0].username,
             email: results[0].email,
             role: results[0].role
         }
  
-        return res.redirect('/users/tasks');
+        return res.redirect('/tasks');
     });
  
 });
