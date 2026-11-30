@@ -1,0 +1,28 @@
+<%- include('../system/header') %>
+
+<div class="container col-lg-6 offset-lg-3">
+    <h1>Login</h1>
+    <hr>
+    <p>
+
+        <%- include('../system/message') %>
+
+        <form action="/users/login" method="post">
+
+        
+       
+        <div class="form-floating mb-3">
+            <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com">
+            <label for="email">Email address</label>
+        </div>
+        <div class="form-floating mb-3">
+            <input type="password" class="form-control" id="password" name="password" placeholder="Password">
+            <label for="password">Password</label>
+        </div>
+
+        <button class="btn btn-primary mb-3" type="submit">Login</button>
+        
+        </form>
+    </p>
+</div>
+<%- include('../system/footer') %>

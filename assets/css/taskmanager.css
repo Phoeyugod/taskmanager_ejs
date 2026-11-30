@@ -1,0 +1,20 @@
+p{
+    text-align: justify;
+}
+header{
+    text-align: center;
+    padding: 20px;
+    background-color: var(--bs-secondary-bg);
+    border-bottom: 1px solid silver;
+}
+footer{
+    border-top: 1px solid silver;
+    text-align: center;
+    font-size: 80%;
+    letter-spacing: 3px;
+    padding: 10px;
+    background-color: var(--bs-light);
+}
+main{
+    padding: 30px 0;
+}
