@@ -17,7 +17,12 @@ app.use(session({
     resave: false,
     saveUninitialized: true,
 }));
+const settings = require("./config/settings");
 
+app.use((req, res, next) => {
+    req.session.settings = settings;
+    next();
+});
 
 //routing
 const userRoutes = require('./routes/userRoutes');
